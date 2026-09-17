@@ -1,0 +1,629 @@
+.wish-scene {
+  justify-content: space-between;
+  overflow: clip;
+  text-align: center;
+}
+
+.wish-scene__hush {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(60% 55% at 50% 56%, rgba(2, 6, 17, 0.1), rgba(2, 6, 17, 0.9) 78%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.8s var(--ease-soft);
+}
+
+.wish-scene:is([data-stage='out'], [data-stage='quiet']) .wish-scene__hush {
+  opacity: 0.94;
+}
+
+.wish-scene[data-stage='made'] .wish-scene__hush {
+  opacity: 0.4;
+}
+
+/* ---------------- header states ---------------- */
+.wish-scene__header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-height: clamp(120px, 18vh, 184px);
+}
+
+.wish-scene__header > * {
+  grid-area: 1 / 1;
+}
+
+.wish-scene__intro {
+  display: grid;
+  justify-items: center;
+  gap: clamp(6px, 1.2vh, 12px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s var(--ease-out);
+}
+
+.wish-scene:not([data-stage='ready']) .wish-scene__intro {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.wish-scene__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, min(5.4vw, 8.5vh), 78px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #f2fcff;
+  text-shadow: var(--glow-text);
+}
+
+.wish-scene__instruction {
+  max-width: 36ch;
+  text-wrap: balance;
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.wish-scene__wishing {
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-style: italic;
+  color: #fff3d4;
+  text-shadow: 0 0 26px rgba(255, 206, 120, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 1s ease,
+    transform 1.4s var(--ease-out);
+}
+
+.wish-scene:is([data-stage='glow'], [data-stage='flicker'], [data-stage='gather']) .wish-scene__wishing {
+  opacity: 1;
+  transform: none;
+}
+
+.wish-scene__made {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.wish-scene__made-text {
+  margin-right: -0.16em;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.4vw, 78px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4fdff;
+  text-shadow:
+    0 0 22px rgba(91, 245, 255, 0.6),
+    0 0 64px rgba(0, 119, 255, 0.45);
+  animation: made-in 2.4s var(--ease-out) backwards;
+}
+
+.wish-scene__made-rule {
+  width: clamp(24px, 7vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(170, 244, 255, 0.85));
+  animation: fade-in 2s ease 0.8s backwards;
+}
+
+.wish-scene__made-rule:last-child {
+  background: linear-gradient(270deg, transparent, rgba(170, 244, 255, 0.85));
+}
+
+@keyframes made-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.5em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* ---------------- cake stage ---------------- */
+.wish-scene__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 280px;
+  container-type: size;
+}
+
+.wish-cake {
+  position: relative;
+  /* fallback for browsers without container query units */
+  width: min(88vw, 46vh, 600px);
+  width: min(100cqw, 100cqh * 1.0048, 600px);
+  aspect-ratio: 420 / 418;
+}
+
+.wish-cake__art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wish-cake__hit {
+  position: absolute;
+  z-index: 3;
+  inset: 8% 8% 6%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wish-scene:not([data-stage='ready']) .wish-cake__hit {
+  cursor: default;
+  pointer-events: none;
+}
+
+.wish-cake__glow {
+  position: absolute;
+  inset: -8% -22% -2%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side at 50% 58%, rgba(90, 200, 255, 0.42), rgba(40, 110, 255, 0.16) 58%, transparent);
+  transition: opacity 1.4s ease;
+}
+
+.wish-cake__glow::after {
+  content: '';
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  top: 14%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 210, 140, 0.5), rgba(255, 190, 110, 0.12) 60%, transparent);
+  transition:
+    opacity 1s ease,
+    transform 1.2s var(--ease-out);
+}
+
+.wish-scene:is([data-stage='glow'], [data-stage='flicker'], [data-stage='gather']) .wish-cake__glow::after {
+  transform: scale(1.3);
+}
+
+.wish-scene:is([data-stage='out'], [data-stage='quiet']) .wish-cake__glow {
+  opacity: 0.3;
+}
+
+.wish-scene:is([data-stage='out'], [data-stage='quiet'], [data-stage='made']) .wish-cake__glow::after {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wish-scene[data-stage='ready']:has(.wish-cake__hit:hover, .wish-scene__actions .magic-btn:hover) .wish-cake__glow::after {
+    transform: scale(1.18);
+  }
+
+  .wish-scene[data-stage='ready']:has(.wish-cake__hit:hover, .wish-scene__actions .magic-btn:hover) .candle__grow {
+    transform: scale(1.12);
+  }
+}
+
+/* ---------------- cake details ---------------- */
+.cake {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cake__name {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  fill: #f6feff;
+  stroke: rgba(16, 60, 150, 0.5);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.candle__halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s var(--ease-out);
+}
+
+.candle__grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.4s ease;
+}
+
+.candle__fire {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.candle__smoke {
+  fill: none;
+  stroke: #d8e8ff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.candle__ember {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .candle__fire {
+    animation: flame-flicker var(--flicker) ease-in-out infinite alternate;
+  }
+
+  .candle__halo {
+    animation: halo-pulse calc(var(--flicker) * 2.2) ease-in-out infinite alternate;
+  }
+
+  .cake[data-stage='flicker'] .candle__fire {
+    animation: flame-wind 0.16s ease-in-out infinite alternate;
+  }
+
+  .cake[data-stage='gather'] .candle__fire {
+    animation-duration: 0.42s;
+  }
+
+  .cake:is([data-stage='out'], [data-stage='quiet']) .candle__smoke {
+    animation: smoke-rise 2.6s ease-out calc(var(--i) * 130ms + 260ms) forwards;
+  }
+
+  .cake:is([data-stage='out'], [data-stage='quiet']) .candle__ember {
+    animation: ember-fade 1.9s ease-out calc(var(--i) * 130ms + 150ms) forwards;
+  }
+}
+
+.cake:is([data-stage='glow'], [data-stage='flicker'], [data-stage='gather']) .candle__grow {
+  transform: scale(1.32);
+}
+
+.cake:is([data-stage='glow'], [data-stage='flicker'], [data-stage='gather']) .candle__halo {
+  transform: scale(1.6);
+}
+
+.cake:is([data-stage='out'], [data-stage='quiet'], [data-stage='made']) .candle__grow {
+  opacity: 0;
+  transform: scale(0.15, 0.05);
+  transition:
+    transform 0.42s cubic-bezier(0.5, 0, 0.75, 0) calc(var(--i) * 130ms),
+    opacity 0.3s ease calc(var(--i) * 130ms + 120ms);
+}
+
+.cake:is([data-stage='out'], [data-stage='quiet'], [data-stage='made']) .candle__halo {
+  animation: none;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.5s ease calc(var(--i) * 130ms),
+    transform 0.5s ease calc(var(--i) * 130ms);
+}
+
+@keyframes flame-flicker {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  30% {
+    transform: scale(0.95, 1.06) skewX(-3deg);
+  }
+  65% {
+    transform: scale(1.04, 0.95) skewX(2deg);
+  }
+  100% {
+    transform: scale(0.98, 1.03) skewX(-1deg);
+  }
+}
+
+@keyframes flame-wind {
+  from {
+    transform: scale(0.9, 1.1) skewX(-11deg);
+  }
+  to {
+    transform: scale(1.05, 0.9) skewX(7deg);
+  }
+}
+
+@keyframes halo-pulse {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes ember-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------------- energy, orb & wish star ---------------- */
+.wish-cake__energy {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 27%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.wish-cake__energy i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(9px * var(--size, 1));
+  height: calc(9px * var(--size, 1));
+  margin: calc(-4.5px * var(--size, 1));
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 22%, rgba(150, 242, 255, 0.9) 40%, rgba(91, 245, 255, 0) 70%);
+  opacity: 0;
+}
+
+.wish-cake__energy b.sparkle {
+  --s: 16px;
+  left: -8px;
+  top: -8px;
+  opacity: 0;
+}
+
+.wish-cake__orb {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 32%, rgba(170, 246, 255, 0.95) 46%, rgba(91, 245, 255, 0) 72%);
+  box-shadow: 0 0 36px 12px rgba(91, 245, 255, 0.35);
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 1s var(--ease-out),
+    opacity 0.8s ease;
+}
+
+.wish-scene[data-stage='gather'] .wish-cake__orb {
+  opacity: 0.8;
+  transform: scale(0.55);
+}
+
+.wish-scene[data-stage='out'] .wish-cake__orb {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.wish-scene[data-stage='quiet'] .wish-cake__orb {
+  opacity: 0;
+  transform: translateY(-40vh) scale(0.4);
+  transition:
+    transform 2s var(--ease-in-out),
+    opacity 1.3s ease 0.8s;
+}
+
+.wish-scene__star {
+  --s: 34px;
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--safe-top) + 7vh);
+  margin-left: -17px;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(91, 245, 255, 0.9));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wish-scene[data-stage='gather'] .wish-cake__energy i {
+    animation: energy-gather 1.1s var(--ease-in-out) var(--delay) infinite;
+  }
+
+  .wish-scene[data-stage='made'] .wish-cake__energy b.sparkle {
+    animation: wish-shower 2.4s var(--ease-out) calc(var(--delay) + 300ms) both;
+  }
+
+  .wish-scene[data-stage='made'] .wish-scene__star {
+    animation:
+      star-born 1.8s var(--ease-out) 0.1s forwards,
+      twinkle 3.4s ease-in-out 2s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-scene[data-stage='made'] .wish-scene__star {
+    opacity: 1;
+    transition: opacity 1s ease;
+  }
+}
+
+@keyframes energy-gather {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.4);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1.2);
+  }
+}
+
+@keyframes wish-shower {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 70px)) scale(0.8);
+  }
+}
+
+@keyframes star-born {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.4) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ---------------- actions & companion ---------------- */
+.wish-scene__actions {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+}
+
+.wish-scene__companion {
+  --mascot-size: clamp(70px, 7vw, 100px);
+  position: absolute;
+  z-index: 3;
+  left: clamp(12px, 8vw, 170px);
+  bottom: calc(var(--foot-h) + 13vh);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s var(--ease-out);
+}
+
+.wish-scene:not([data-stage='ready']) .wish-scene__companion {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .wish-scene__companion {
+    --mascot-size: 62px;
+    left: 10px;
+    bottom: calc(var(--foot-h) + 84px);
+  }
+
+  .wish-scene__companion .bubble {
+    max-width: 170px;
+    font-size: 16px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .wish-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      'header stage'
+      'actions stage';
+    align-items: center;
+    column-gap: 12px;
+  }
+
+  .wish-scene__header {
+    grid-area: header;
+    align-self: end;
+    min-height: 0;
+  }
+
+  .wish-scene__title {
+    font-size: clamp(26px, 9vh, 42px);
+  }
+
+  .wish-scene__instruction {
+    font-size: 17px;
+  }
+
+  .wish-scene__wishing {
+    font-size: clamp(26px, 9vh, 40px);
+  }
+
+  .wish-scene__made-text {
+    font-size: clamp(28px, 10vh, 46px);
+  }
+
+  .wish-scene__stage {
+    grid-area: stage;
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  .wish-cake {
+    width: min(100cqw, 100cqh * 1.0048);
+  }
+
+  .wish-scene__actions {
+    grid-area: actions;
+    align-self: start;
+    padding-top: 8px;
+  }
+
+  .wish-scene__actions .magic-btn {
+    min-height: 48px;
+  }
+
+  .wish-scene__companion {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) and (min-height: 521px) {
+  .wish-scene__companion {
+    display: none;
+  }
+
+  .wish-scene__header {
+    min-height: 150px;
+  }
+
+  .wish-scene__stage {
+    min-height: 300px;
+  }
+}

@@ -1,0 +1,515 @@
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink-950);
+  contain: strict;
+}
+
+.world > *,
+.world__land > * {
+  position: absolute;
+}
+
+.world__land {
+  position: absolute;
+  inset: 0;
+}
+
+.world__layer {
+  transform: translate3d(calc(var(--px, 0) * var(--depth, 0) * -14px), calc(var(--py, 0) * var(--depth, 0) * -8px), 0);
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .world__layer {
+    transition: transform 1.8s var(--ease-out);
+    will-change: transform;
+  }
+}
+
+/* ---------------- sky ---------------- */
+.world__sky {
+  inset: 0;
+  background:
+    radial-gradient(60% 42% at 50% 64%, rgba(46, 130, 255, 0.34) 0%, transparent 72%),
+    radial-gradient(70% 60% at 80% 10%, rgba(40, 86, 200, 0.42) 0%, transparent 66%),
+    radial-gradient(60% 50% at 10% 28%, rgba(76, 52, 170, 0.26) 0%, transparent 70%),
+    radial-gradient(120% 60% at 50% 110%, rgba(18, 64, 160, 0.5) 0%, transparent 62%),
+    linear-gradient(180deg, #020716 0%, #051338 36%, #0a2460 62%, #081c4d 78%, #030a20 100%);
+}
+
+.world__sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 45% at 50% 44%, rgba(120, 210, 255, 0.28), transparent 70%);
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-soft);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 6px var(--star);
+}
+
+.stars--front {
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-soft);
+}
+
+.star-glint {
+  --twinkle-min: 0.15;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star--twinkle {
+    animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
+  }
+
+  .star-glint {
+    animation: twinkle 5.5s ease-in-out var(--delay) infinite;
+  }
+}
+
+.world__nebula {
+  inset: -8%;
+  background:
+    radial-gradient(38% 22% at 28% 20%, rgba(104, 76, 230, 0.16), transparent 70%),
+    radial-gradient(34% 18% at 70% 34%, rgba(56, 225, 255, 0.08), transparent 70%),
+    radial-gradient(52% 16% at 50% 50%, rgba(80, 140, 255, 0.12), transparent 70%);
+}
+
+/* ---------------- moon ---------------- */
+.world__moon {
+  top: calc(clamp(220px, 44vmin, 560px) * -0.3);
+  right: 12vw;
+  width: clamp(220px, 44vmin, 560px);
+  aspect-ratio: 1;
+}
+
+.world__moon-halo,
+.world__moon-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.world__moon-halo {
+  inset: -30%;
+  background: radial-gradient(circle, rgba(120, 170, 255, 0.28) 0%, rgba(60, 110, 230, 0.12) 38%, transparent 68%);
+}
+
+.world__moon-disc {
+  opacity: 0.6;
+  background:
+    radial-gradient(circle at 36% 34%, rgba(255, 255, 255, 0.5) 0%, rgba(214, 232, 255, 0.25) 22%, transparent 46%),
+    radial-gradient(circle at 62% 58%, rgba(96, 124, 190, 0.3) 0 8%, transparent 9%),
+    radial-gradient(circle at 30% 66%, rgba(96, 124, 190, 0.26) 0 6%, transparent 7%),
+    radial-gradient(circle at 55% 26%, rgba(96, 124, 190, 0.2) 0 5%, transparent 6%),
+    radial-gradient(circle at 72% 40%, rgba(96, 124, 190, 0.2) 0 3.5%, transparent 4.5%),
+    radial-gradient(circle at 44% 80%, rgba(96, 124, 190, 0.18) 0 4%, transparent 5%),
+    radial-gradient(circle at 50% 50%, #cbdcf6 0%, #93acd9 52%, #5670ad 80%, #2c4383 100%);
+  -webkit-mask-image: linear-gradient(205deg, #000 34%, rgba(0, 0, 0, 0.4) 72%, transparent 96%);
+  mask-image: linear-gradient(205deg, #000 34%, rgba(0, 0, 0, 0.4) 72%, transparent 96%);
+}
+
+/* ---------------- land ---------------- */
+.world__horizon-wrap {
+  left: -4%;
+  right: -4%;
+  bottom: 22vh;
+  height: 30vh;
+}
+
+.world__horizon {
+  width: 100%;
+  height: 100%;
+}
+
+.world__isle-wrap {
+  left: 11vw;
+  top: 15vh;
+  height: min(38vh, 400px);
+  aspect-ratio: 320 / 400;
+}
+
+.world__castle-wrap {
+  right: 2vw;
+  bottom: 30vh;
+  height: min(62vh, 680px);
+  aspect-ratio: 520 / 700;
+}
+
+.world__isle,
+.world__castle {
+  width: 100%;
+  height: 100%;
+}
+
+.world__mist {
+  left: 0;
+  right: 0;
+  bottom: 20vh;
+  height: 20vh;
+  background:
+    radial-gradient(40% 50% at 76% 60%, rgba(150, 200, 255, 0.16), transparent 72%),
+    radial-gradient(34% 50% at 18% 70%, rgba(150, 200, 255, 0.12), transparent 72%),
+    linear-gradient(180deg, transparent, rgba(90, 150, 240, 0.1) 60%, transparent);
+}
+
+.world__water {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26vh;
+  background:
+    radial-gradient(14% 70% at 50% 0%, rgba(120, 210, 255, 0.22), transparent 72%),
+    linear-gradient(180deg, rgba(8, 30, 80, 0.2) 0%, rgba(6, 22, 60, 0.82) 16%, #041030 52%, #020818 100%);
+}
+
+.world__water::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(150, 210, 255, 0.06) 0 1px, transparent 1px 11px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+
+.world__pillar-wrap {
+  top: 0;
+  bottom: 0;
+  width: clamp(150px, 16vw, 260px);
+}
+
+.world__pillar-wrap--left {
+  left: -3vw;
+}
+
+.world__pillar-wrap--right {
+  right: -3vw;
+}
+
+.world__pillar {
+  width: 100%;
+  height: 100%;
+}
+
+.world__pillar-wrap--right .world__pillar {
+  transform: scaleX(-1);
+}
+
+.world__front-wrap {
+  left: -2vw;
+  right: -2vw;
+  bottom: -1vh;
+  height: 30vh;
+}
+
+.world__front {
+  position: absolute;
+  inset: 0;
+}
+
+.front__left,
+.front__right {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: min(36vw, 540px);
+}
+
+.front__left {
+  left: 0;
+}
+
+.front__right {
+  right: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .castle__flow {
+    animation: flow 1.6s linear infinite;
+  }
+
+  .castle__flow--slow {
+    animation-duration: 2.6s;
+  }
+
+  .isle__crystal {
+    --float: -8px;
+    animation: float-y 6s ease-in-out infinite;
+  }
+
+  .pillar__lantern {
+    animation: lantern 4s ease-in-out infinite;
+  }
+
+  .world:not([data-mood='arrival']):not([data-mood='celebration']) :is(.castle__flow, .isle__crystal, .pillar__lantern) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes lantern {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.82;
+  }
+  55% {
+    opacity: 0.95;
+  }
+}
+
+/* ---------------- mood overlays ---------------- */
+.world__night {
+  inset: 0;
+  background: #020611;
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-soft);
+}
+
+.world__shade {
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 42%, rgba(2, 6, 17, 0.6) 0%, rgba(2, 6, 17, 0.86) 58%, rgba(2, 6, 17, 0.97) 100%);
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-soft);
+}
+
+.world__velvet {
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-soft);
+  background:
+    radial-gradient(46% 42% at 50% 60%, rgba(40, 110, 255, 0.26), transparent 72%),
+    radial-gradient(90% 40% at 50% 100%, rgba(12, 40, 110, 0.9), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.26) 0px, rgba(40, 80, 180, 0.1) 55px, rgba(0, 0, 0, 0.28) 120px, rgba(28, 60, 150, 0.07) 176px, rgba(0, 0, 0, 0.26) 236px),
+    linear-gradient(180deg, #030a22 0%, #071a4d 56%, #040d2b 100%);
+}
+
+.world__bokeh {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(130, 205, 255, 0.24), rgba(130, 205, 255, 0.07) 46%, transparent 70%);
+}
+
+.world__rays {
+  left: 50%;
+  top: 44%;
+  width: 190vmax;
+  height: 190vmax;
+  margin: -95vmax 0 0 -95vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(140, 220, 255, 0.14) 0deg 3deg, transparent 3deg 14deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 18%, transparent 42%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 18%, transparent 42%);
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .world__rays {
+    animation: spin 140s linear infinite;
+  }
+}
+
+.world[data-mood='celebration'] .world__rays {
+  opacity: 0.9;
+}
+
+.world[data-mood='celebration'] .world__sky::after {
+  opacity: 1;
+}
+
+.world[data-mood='celebration'] .world__shade {
+  opacity: 0.18;
+}
+
+.world[data-mood='memories'] .world__shade {
+  opacity: 0.9;
+}
+
+.world[data-mood='memories'] .world__night {
+  opacity: 0.3;
+}
+
+.world[data-mood='memories'] .stars--front {
+  opacity: 0.45;
+}
+
+.world[data-mood='hush'] .world__shade {
+  opacity: 1;
+}
+
+.world[data-mood='hush'] .world__night {
+  opacity: 0.72;
+}
+
+.world[data-mood='hush'] .stars--front {
+  opacity: 1;
+}
+
+.world[data-mood='wish'] .world__velvet {
+  opacity: 1;
+}
+
+.world[data-mood='wish'] .stars--front {
+  opacity: 0.55;
+}
+
+.world[data-mood='quiet'] .world__shade {
+  opacity: 1;
+}
+
+.world[data-mood='quiet'] .world__night {
+  opacity: 0.5;
+}
+
+.world[data-mood='quiet'] .stars--front {
+  opacity: 0.85;
+}
+
+.world[data-mood='finale'] .world__shade {
+  opacity: 0.5;
+}
+
+.world[data-mood='finale'] .world__rays {
+  opacity: 0.32;
+}
+
+.world[data-mood='finale'] .stars--front {
+  opacity: 0.6;
+}
+
+/* ---------------- motes ---------------- */
+.motes {
+  inset: 0;
+}
+
+.mote {
+  position: absolute;
+  bottom: -12px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 16%, rgba(140, 240, 255, 0.85) 30%, rgba(56, 225, 255, 0) 70%);
+  opacity: 0;
+}
+
+.mote--gold {
+  background: radial-gradient(circle, #ffffff 0 16%, rgba(255, 226, 150, 0.85) 30%, rgba(246, 207, 114, 0) 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mote {
+    animation: mote-rise var(--dur) linear var(--delay) infinite;
+  }
+}
+
+@keyframes mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  78% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift), -104vh, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------------- responsive composition ---------------- */
+@media (max-width: 1100px) {
+  .world__pillar-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .world__castle-wrap {
+    right: -8vw;
+    bottom: 40vh;
+    height: min(46vh, 520px);
+  }
+
+  .world__isle-wrap {
+    left: -8vw;
+    top: 13vh;
+    height: 28vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .world__moon {
+    right: -14vw;
+    top: -6vw;
+    width: 62vw;
+  }
+
+  .world__castle-wrap {
+    right: -24vw;
+    bottom: 44vh;
+    height: 38vh;
+    opacity: 0.7;
+  }
+
+  .world__isle-wrap {
+    left: -24vw;
+    top: 11vh;
+    height: 22vh;
+    opacity: 0.55;
+  }
+
+  .world__horizon-wrap {
+    bottom: 24vh;
+    height: 22vh;
+  }
+
+  .world__water {
+    height: 28vh;
+  }
+
+  .world__front-wrap {
+    height: 20vh;
+  }
+
+  .front__left,
+  .front__right {
+    width: 56vw;
+  }
+
+  .mote:nth-child(n + 13) {
+    display: none;
+  }
+
+  .castle__flow,
+  .isle__crystal,
+  .pillar__lantern {
+    animation: none !important;
+  }
+}

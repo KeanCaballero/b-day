@@ -1,0 +1,38 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.stage {
+  position: relative;
+  z-index: 10;
+}
+
+/* Full-screen curtain used between scenes */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--veil-ms, 600ms) var(--ease-in-out);
+}
+
+.veil[data-shown='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.veil[data-tone='dark'] {
+  background: radial-gradient(120% 90% at 50% 50%, #050f2b 0%, #020611 70%);
+}
+
+.veil[data-tone='light'] {
+  background: radial-gradient(circle at 50% 46%, #ffffff 0%, #e4fcff 20%, #8feaff 42%, #2f86ff 72%, #0a2a78 100%);
+}
+
+.veil[data-tone='glow'] {
+  background: radial-gradient(circle at 50% 45%, rgba(170, 238, 255, 0.95) 0%, #2a64cc 30%, #081a48 66%, #020611 100%);
+}

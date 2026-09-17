@@ -1,0 +1,183 @@
+.finale-scene {
+  justify-content: space-between;
+  overflow: clip;
+  text-align: center;
+}
+
+.finale-scene__content {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(10px, 2vh, 18px);
+  padding: 2vh 0;
+}
+
+.finale-scene__title {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2px, 1vh, 10px);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  color: #f4fcff;
+  text-shadow:
+    0 0 20px rgba(56, 225, 255, 0.5),
+    0 0 54px rgba(0, 119, 255, 0.35),
+    0 0 90px rgba(246, 207, 114, 0.18);
+}
+
+.finale-scene__line {
+  display: block;
+  font-size: clamp(28px, min(5vw, 7.5vh), 72px);
+  animation: line-rise 1.8s var(--ease-out) var(--d) backwards;
+}
+
+.finale-scene__line--name {
+  font-size: clamp(60px, min(11vw, 16vh), 168px);
+  color: #fffaf0;
+  text-shadow:
+    0 0 24px rgba(246, 207, 114, 0.45),
+    0 0 60px rgba(0, 119, 255, 0.4),
+    0 0 110px rgba(56, 225, 255, 0.25);
+}
+
+@keyframes line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes line-rise {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.finale-scene__flourish {
+  width: min(460px, 76vw);
+}
+
+.finale-scene__subtitle {
+  margin-top: clamp(4px, 1vh, 10px);
+  font-size: clamp(26px, 3vw, 40px);
+  font-style: italic;
+  font-weight: 500;
+  color: #e3f1ff;
+  text-shadow: 0 0 24px rgba(120, 200, 255, 0.3);
+}
+
+.finale-scene__companion {
+  --mascot-size: clamp(76px, 7.5vw, 108px);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: clamp(8px, 2vh, 20px) 0;
+}
+
+.finale-scene__actions {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.finale-scene__glints {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.finale-scene__glint {
+  --twinkle-min: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .finale-scene__glint {
+    animation: twinkle 4.2s ease-in-out var(--delay) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-scene__glint {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 720px) {
+  .finale-scene__companion {
+    --mascot-size: 64px;
+    gap: 10px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .finale-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      'content companion'
+      'content actions';
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .finale-scene__content {
+    grid-area: content;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .finale-scene__line {
+    font-size: clamp(20px, 6.5vh, 30px);
+  }
+
+  .finale-scene__line--name {
+    font-size: clamp(44px, 17vh, 80px);
+  }
+
+  .finale-scene__flourish {
+    width: min(260px, 30vw);
+  }
+
+  .finale-scene__subtitle {
+    margin-top: 0;
+    font-size: 20px;
+  }
+
+  .finale-scene__companion {
+    --mascot-size: 56px;
+    grid-area: companion;
+    align-self: end;
+    margin: 0;
+  }
+
+  .finale-scene__actions {
+    grid-area: actions;
+    align-self: start;
+  }
+
+  .finale-scene__actions .magic-btn {
+    min-height: 48px;
+  }
+}

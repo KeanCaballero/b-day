@@ -1,0 +1,93 @@
+.mascot {
+  position: relative;
+  width: var(--mascot-size, 110px);
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.mascot__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mascot--hop {
+  animation: mascot-hop 1s var(--ease-out) var(--d, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot__body {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: mascot-bob 3.4s ease-in-out infinite;
+  }
+
+  .mascot__eyes {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: mascot-blink 5.2s ease-in-out 1.2s infinite;
+  }
+
+  .mascot__aura {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: breathe 3.4s ease-in-out infinite;
+  }
+}
+
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40%,
+  55% {
+    transform: translateY(-7px) scale(0.98, 1.03);
+  }
+  82% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mascot-hop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 46px, 0) scale(0.6, 0.5);
+    visibility: hidden;
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -12px, 0) scale(0.94, 1.08);
+  }
+  78% {
+    transform: translate3d(0, 0, 0) scale(1.06, 0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes mascot-hop {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

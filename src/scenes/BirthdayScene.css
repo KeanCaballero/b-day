@@ -1,0 +1,307 @@
+.birthday-scene {
+  justify-content: space-between;
+  overflow: clip;
+  text-align: center;
+}
+
+.birthday-scene__content {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(14px, 3vh, 30px);
+  padding: 2vh 0;
+}
+
+/* ---------------- title ---------------- */
+.birthday-title {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0px, 1vh, 10px);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.birthday-title__greeting {
+  display: block;
+  font-size: clamp(28px, min(5.4vw, 8vh), 80px);
+  letter-spacing: 0.06em;
+  color: #eafaff;
+  text-shadow: var(--glow-text);
+  white-space: nowrap;
+}
+
+.birthday-title__char {
+  display: inline-block;
+  animation: char-in 0.9s var(--ease-out) calc(var(--i) * 55ms + 500ms) backwards;
+}
+
+.birthday-title__name {
+  display: block;
+  padding: 0 0.12em 0.06em;
+  font-size: clamp(76px, min(15vw, 21vh), 220px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: linear-gradient(100deg, #8fe6ff 0%, #ffffff 24%, #ffe9b0 38%, #ffffff 52%, #a4ecff 72%, #ffffff 100%);
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(56, 225, 255, 0.55)) drop-shadow(0 0 70px rgba(0, 119, 255, 0.45));
+  animation: name-reveal 1.7s var(--ease-out) 1.35s backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-title__name {
+    animation:
+      name-reveal 1.7s var(--ease-out) 1.35s backwards,
+      name-shimmer 7s ease-in-out 3.4s 4;
+  }
+}
+
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes name-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 50% 0 50%);
+    transform: scale(1.12);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(-20% -10% -20% -10%);
+    transform: none;
+  }
+}
+
+@keyframes name-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: -140% 0;
+  }
+}
+
+.birthday-scene__date {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.birthday-scene__rule {
+  width: clamp(30px, 8vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 229, 163, 0.7));
+}
+
+.birthday-scene__rule:last-child {
+  background: linear-gradient(270deg, transparent, rgba(255, 229, 163, 0.7));
+}
+
+/* ---------------- footer ---------------- */
+.birthday-scene__footer {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 2.4vh, 26px);
+  width: 100%;
+}
+
+.birthday-scene__companion {
+  --mascot-size: clamp(76px, 8vw, 112px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------------- bursts & glints ---------------- */
+.birthday-scene__bursts {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.magic-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: scale(var(--scale, 1));
+}
+
+.magic-burst__ring {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+  border: 1.5px solid rgba(170, 244, 255, 0.85);
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px rgba(91, 245, 255, 0.55),
+    inset 0 0 14px rgba(91, 245, 255, 0.4);
+  opacity: 0;
+}
+
+.magic-burst__spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #eafdff;
+  box-shadow: 0 0 8px 1px #5bf5ff;
+  opacity: 0;
+}
+
+.magic-burst--gold .magic-burst__ring {
+  border-color: rgba(255, 229, 163, 0.85);
+  box-shadow:
+    0 0 18px rgba(246, 207, 114, 0.5),
+    inset 0 0 14px rgba(246, 207, 114, 0.35);
+}
+
+.magic-burst--gold .magic-burst__spark {
+  background: #fff6dc;
+  box-shadow: 0 0 8px 1px #f6cf72;
+}
+
+.birthday-scene__glint {
+  --twinkle-min: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .magic-burst__ring {
+    animation: burst-ring 5.8s var(--ease-out) var(--delay) infinite;
+  }
+
+  .magic-burst__spark {
+    animation: burst-spark 5.8s var(--ease-out) var(--delay) infinite;
+  }
+
+  .birthday-scene__glint {
+    animation: twinkle 3.6s ease-in-out var(--delay) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-scene__glint {
+    opacity: 0.6;
+  }
+}
+
+@keyframes burst-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  4% {
+    opacity: 1;
+  }
+  24%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes burst-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1.3);
+  }
+  3% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.3);
+  }
+}
+
+@media (max-width: 720px) {
+  .birthday-scene__companion {
+    --mascot-size: 66px;
+    gap: 10px;
+  }
+
+  .birthday-title__greeting {
+    font-size: clamp(26px, 8.4vw, 40px);
+  }
+
+  .birthday-title__name {
+    font-size: clamp(64px, 21vw, 110px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .birthday-scene__content {
+    gap: 8px;
+    padding: 0;
+  }
+
+  .birthday-title__greeting {
+    font-size: clamp(20px, 7vh, 34px);
+  }
+
+  .birthday-title__name {
+    font-size: clamp(52px, 19vh, 96px);
+  }
+
+  .birthday-scene__footer {
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 28px;
+  }
+
+  .birthday-scene__companion {
+    --mascot-size: 52px;
+  }
+
+  .birthday-scene__actions .magic-btn {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes char-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes name-reveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

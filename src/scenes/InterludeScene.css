@@ -1,0 +1,129 @@
+.interlude-scene {
+  justify-content: center;
+  text-align: center;
+}
+
+.interlude-scene__tap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.interlude-scene__lines {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.interlude-scene__line {
+  grid-area: 1 / 1;
+  max-width: 22ch;
+  transition:
+    opacity 1.6s var(--ease-soft),
+    transform 2.2s var(--ease-out),
+    letter-spacing 2.6s var(--ease-out);
+}
+
+.interlude-scene__line--first {
+  font-size: clamp(34px, 5vw, 64px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #e9f7ff;
+  text-shadow: 0 0 26px rgba(120, 200, 255, 0.35);
+  animation: interlude-in 2.4s var(--ease-soft) 0.5s backwards;
+}
+
+.interlude-scene__line--second {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #f2fcff;
+  text-shadow: var(--glow-text);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.interlude-scene__lines::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(46px, 5vw, 70px));
+  width: min(320px, 60vw);
+  height: 1px;
+  margin-left: max(-160px, -30vw);
+  background: linear-gradient(90deg, transparent, rgba(91, 245, 255, 0.8), transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    opacity 1.6s ease 0.6s,
+    transform 2.4s var(--ease-out) 0.6s;
+}
+
+.interlude-scene[data-step='1'] .interlude-scene__line--first {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.interlude-scene[data-step='1'] .interlude-scene__line--first {
+  transition-duration: 1.1s, 1.4s, 1.4s;
+}
+
+.interlude-scene[data-step='1'] .interlude-scene__line--second {
+  opacity: 1;
+  transform: none;
+  letter-spacing: 0.2em;
+  transition-delay: 1.2s;
+}
+
+.interlude-scene[data-step='1'] .interlude-scene__lines::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.interlude-scene__skip {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes interlude-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interlude-scene__line,
+  .interlude-scene__lines::after {
+    transform: none !important;
+  }
+
+  .interlude-scene[data-step='1'] .interlude-scene__line--second {
+    letter-spacing: 0.2em;
+  }
+
+  .interlude-scene__line--second {
+    letter-spacing: 0.2em;
+  }
+
+  @keyframes interlude-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
